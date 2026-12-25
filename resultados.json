@@ -1,0 +1,863 @@
+{
+  "generado": "2026-12-25T19:23:05Z",
+  "datos": {
+    "partidos": 27811,
+    "desde": "2011-08-05",
+    "hasta": "2026-12-21",
+    "temporadas": [
+      "1112",
+      "1213",
+      "1314",
+      "1415",
+      "1516",
+      "1617",
+      "1718",
+      "1819",
+      "1920",
+      "2021",
+      "2122",
+      "2223",
+      "2324",
+      "2425",
+      "2526",
+      "2627"
+    ],
+    "por_liga": {
+      "Bundesliga": {
+        "partidos": 4716,
+        "local": 0.4474,
+        "empate": 0.2462,
+        "visitante": 0.3064,
+        "margen_bet365": 0.0557
+      },
+      "Premier League": {
+        "partidos": 5860,
+        "local": 0.4454,
+        "empate": 0.2404,
+        "visitante": 0.3142,
+        "margen_bet365": 0.0433
+      },
+      "Ligue 1": {
+        "partidos": 5503,
+        "local": 0.4439,
+        "empate": 0.2586,
+        "visitante": 0.2975,
+        "margen_bet365": 0.0559
+      },
+      "Serie A": {
+        "partidos": 5860,
+        "local": 0.4311,
+        "empate": 0.2582,
+        "visitante": 0.3108,
+        "margen_bet365": 0.056
+      },
+      "LaLiga": {
+        "partidos": 5872,
+        "local": 0.4617,
+        "empate": 0.2531,
+        "visitante": 0.2853,
+        "margen_bet365": 0.056
+      }
+    }
+  },
+  "split": {
+    "entrenamiento": {
+      "temporadas": [
+        "1213",
+        "2324"
+      ],
+      "partidos": 21737
+    },
+    "validacion": {
+      "temporadas": [
+        "2425",
+        "2425"
+      ],
+      "partidos": 1752
+    },
+    "prueba": {
+      "temporadas": [
+        "2526",
+        "2627"
+      ],
+      "partidos": 2496
+    }
+  },
+  "arboles": 187,
+  "metricas": [
+    {
+      "Modelo": "Ingenuo (frecuencias)",
+      "Partidos": 2496,
+      "Log loss": 1.0695,
+      "Brier": 0.6468,
+      "Accuracy": 0.4431
+    },
+    {
+      "Modelo": "XGBoost (nuestro)",
+      "Partidos": 2496,
+      "Log loss": 0.9916,
+      "Brier": 0.5904,
+      "Accuracy": 0.5188
+    },
+    {
+      "Modelo": "Mercado Bet365 (sin margen)",
+      "Partidos": 2496,
+      "Log loss": 0.9747,
+      "Brier": 0.5794,
+      "Accuracy": 0.5361
+    }
+  ],
+  "backtest": [
+    {
+      "Estrategia": "Apuesta fija 1%",
+      "Apuestas": 1268,
+      "Bankroll final": 0.0,
+      "Ganancia %": -100.0,
+      "ROI sobre lo apostado %": -7.9,
+      "Máx. caída %": 100.0
+    },
+    {
+      "Estrategia": "Kelly completo",
+      "Apuestas": 1336,
+      "Bankroll final": 0.0,
+      "Ganancia %": -100.0,
+      "ROI sobre lo apostado %": -13.3,
+      "Máx. caída %": 100.0
+    },
+    {
+      "Estrategia": "Kelly 1/2",
+      "Apuestas": 1336,
+      "Bankroll final": 1.62,
+      "Ganancia %": -99.8,
+      "ROI sobre lo apostado %": -7.0,
+      "Máx. caída %": 99.9
+    },
+    {
+      "Estrategia": "Kelly 1/4",
+      "Apuestas": 1336,
+      "Bankroll final": 21.02,
+      "Ganancia %": -97.9,
+      "ROI sobre lo apostado %": -8.9,
+      "Máx. caída %": 98.6
+    }
+  ],
+  "backtest_aciertos": 0.3263,
+  "backtest_apuestas_valor": 1336,
+  "importancia": [
+    {
+      "variable": "Diferencia de Elo (local + ventaja de casa − visitante)",
+      "total": 0.5964
+    },
+    {
+      "variable": "Prob. de victoria local según Elo",
+      "total": 0.1791
+    },
+    {
+      "variable": "Elo del local",
+      "total": 0.137
+    },
+    {
+      "variable": "Diferencia de gol reciente (local − visitante)",
+      "total": 0.079
+    },
+    {
+      "variable": "Elo del visitante",
+      "total": 0.0649
+    },
+    {
+      "variable": "Diferencia de forma (puntos últimos 5)",
+      "total": 0.0402
+    },
+    {
+      "variable": "Goles en contra del visitante (prom. últimos 5)",
+      "total": 0.0346
+    },
+    {
+      "variable": "Puntos por partido del visitante (últimos 5)",
+      "total": 0.0218
+    },
+    {
+      "variable": "Goles a favor del local (prom. últimos 5)",
+      "total": 0.0205
+    },
+    {
+      "variable": "Liga: LaLiga",
+      "total": 0.0177
+    }
+  ],
+  "curva_aprendizaje": {
+    "arboles": [
+      1,
+      6,
+      11,
+      16,
+      21,
+      26,
+      31,
+      36,
+      41,
+      46,
+      51,
+      56,
+      61,
+      66,
+      71,
+      76,
+      81,
+      86,
+      91,
+      96,
+      101,
+      106,
+      111,
+      116,
+      121,
+      126,
+      131,
+      136,
+      141,
+      146,
+      151,
+      156,
+      161,
+      166,
+      171,
+      176,
+      181,
+      186,
+      191,
+      196,
+      201,
+      206,
+      211,
+      216,
+      221,
+      226,
+      231,
+      236,
+      241,
+      246,
+      251,
+      256,
+      261,
+      266,
+      271,
+      276,
+      281,
+      286,
+      291,
+      296,
+      301,
+      306,
+      311,
+      316,
+      321,
+      326,
+      331,
+      336,
+      341,
+      346,
+      351,
+      356,
+      361,
+      366,
+      371,
+      376,
+      381,
+      386,
+      391,
+      396,
+      401,
+      406,
+      411,
+      416,
+      421,
+      426,
+      431,
+      436,
+      441,
+      446,
+      451,
+      456,
+      461,
+      466,
+      471,
+      476,
+      481,
+      486,
+      491,
+      496,
+      501,
+      506,
+      511,
+      516,
+      521,
+      526,
+      531,
+      536,
+      541,
+      546,
+      551,
+      556,
+      561,
+      566,
+      571,
+      576,
+      581,
+      586,
+      591,
+      596
+    ],
+    "entrenamiento": [
+      1.0647,
+      1.0479,
+      1.0346,
+      1.024,
+      1.0157,
+      1.0088,
+      1.0032,
+      0.9987,
+      0.995,
+      0.9919,
+      0.9894,
+      0.9872,
+      0.9854,
+      0.9839,
+      0.9827,
+      0.9815,
+      0.9805,
+      0.9797,
+      0.9789,
+      0.9782,
+      0.9775,
+      0.9769,
+      0.9764,
+      0.9759,
+      0.9754,
+      0.9749,
+      0.9745,
+      0.9741,
+      0.9737,
+      0.9733,
+      0.9729,
+      0.9725,
+      0.9721,
+      0.9717,
+      0.9713,
+      0.9709,
+      0.9706,
+      0.9703,
+      0.9699,
+      0.9696,
+      0.9693,
+      0.9689,
+      0.9686,
+      0.9684,
+      0.968,
+      0.9677,
+      0.9674,
+      0.9671,
+      0.9669,
+      0.9666,
+      0.9663,
+      0.966,
+      0.9656,
+      0.9654,
+      0.9651,
+      0.9648,
+      0.9646,
+      0.9643,
+      0.964,
+      0.9638,
+      0.9635,
+      0.9632,
+      0.963,
+      0.9627,
+      0.9624,
+      0.9622,
+      0.9619,
+      0.9616,
+      0.9614,
+      0.9611,
+      0.9609,
+      0.9606,
+      0.9603,
+      0.9601,
+      0.9598,
+      0.9596,
+      0.9594,
+      0.9592,
+      0.9589,
+      0.9587,
+      0.9584,
+      0.9582,
+      0.9579,
+      0.9577,
+      0.9574,
+      0.9573,
+      0.957,
+      0.9568,
+      0.9566,
+      0.9564,
+      0.9562,
+      0.9559,
+      0.9558,
+      0.9556,
+      0.9553,
+      0.9551,
+      0.9549,
+      0.9547,
+      0.9545,
+      0.9542,
+      0.954,
+      0.9538,
+      0.9536,
+      0.9534,
+      0.9531,
+      0.9529,
+      0.9527,
+      0.9525,
+      0.9522,
+      0.952,
+      0.9518,
+      0.9516,
+      0.9514,
+      0.9512,
+      0.951,
+      0.9508,
+      0.9506,
+      0.9504,
+      0.9502,
+      0.9499
+    ],
+    "validacion": [
+      1.0745,
+      1.0565,
+      1.0427,
+      1.0316,
+      1.0232,
+      1.0163,
+      1.0107,
+      1.0062,
+      1.0027,
+      0.9999,
+      0.9977,
+      0.9959,
+      0.9944,
+      0.9932,
+      0.9923,
+      0.9916,
+      0.9909,
+      0.9904,
+      0.9899,
+      0.9894,
+      0.9891,
+      0.9888,
+      0.9886,
+      0.9885,
+      0.9883,
+      0.9881,
+      0.9881,
+      0.988,
+      0.9879,
+      0.9879,
+      0.9879,
+      0.9877,
+      0.9876,
+      0.9876,
+      0.9876,
+      0.9874,
+      0.9873,
+      0.9873,
+      0.9873,
+      0.9874,
+      0.9873,
+      0.9874,
+      0.9874,
+      0.9875,
+      0.9874,
+      0.9875,
+      0.9875,
+      0.9875,
+      0.9874,
+      0.9874,
+      0.9873,
+      0.9873,
+      0.9873,
+      0.9873,
+      0.9873,
+      0.9873,
+      0.9873,
+      0.9874,
+      0.9874,
+      0.9874,
+      0.9874,
+      0.9874,
+      0.9875,
+      0.9875,
+      0.9876,
+      0.9876,
+      0.9878,
+      0.9878,
+      0.9879,
+      0.988,
+      0.988,
+      0.9879,
+      0.9879,
+      0.9879,
+      0.988,
+      0.9881,
+      0.9881,
+      0.9881,
+      0.9881,
+      0.9881,
+      0.9882,
+      0.9882,
+      0.9883,
+      0.9884,
+      0.9884,
+      0.9884,
+      0.9885,
+      0.9885,
+      0.9886,
+      0.9887,
+      0.9887,
+      0.9887,
+      0.9888,
+      0.9888,
+      0.9889,
+      0.989,
+      0.9891,
+      0.9891,
+      0.9891,
+      0.9892,
+      0.9892,
+      0.9893,
+      0.9894,
+      0.9895,
+      0.9896,
+      0.9897,
+      0.9897,
+      0.9898,
+      0.9898,
+      0.9899,
+      0.99,
+      0.99,
+      0.9901,
+      0.9902,
+      0.9902,
+      0.9902,
+      0.9903,
+      0.9904,
+      0.9904,
+      0.9905
+    ],
+    "arboles_elegidos": 187
+  },
+  "sensibilidad_umbral": [
+    {
+      "umbral": 0.0,
+      "apuestas": 1866,
+      "roi": -10.88,
+      "aciertos": 0.3424,
+      "cuota_media": 3.03
+    },
+    {
+      "umbral": 0.02,
+      "apuestas": 1648,
+      "roi": -8.84,
+      "aciertos": 0.3404,
+      "cuota_media": 3.08
+    },
+    {
+      "umbral": 0.05,
+      "apuestas": 1336,
+      "roi": -9.38,
+      "aciertos": 0.3263,
+      "cuota_media": 3.15
+    },
+    {
+      "umbral": 0.08,
+      "apuestas": 1042,
+      "roi": -14.96,
+      "aciertos": 0.2965,
+      "cuota_media": 3.21
+    },
+    {
+      "umbral": 0.1,
+      "apuestas": 895,
+      "roi": -14.66,
+      "aciertos": 0.2927,
+      "cuota_media": 3.25
+    },
+    {
+      "umbral": 0.15,
+      "apuestas": 579,
+      "roi": -9.89,
+      "aciertos": 0.2919,
+      "cuota_media": 3.34
+    },
+    {
+      "umbral": 0.2,
+      "apuestas": 359,
+      "roi": -17.3,
+      "aciertos": 0.2563,
+      "cuota_media": 3.45
+    },
+    {
+      "umbral": 0.3,
+      "apuestas": 143,
+      "roi": -17.9,
+      "aciertos": 0.2517,
+      "cuota_media": 3.49
+    }
+  ],
+  "roi_por_cuota": [
+    {
+      "tramo": "1-2",
+      "apuestas": 197,
+      "roi": -0.87,
+      "aciertos": 0.5939,
+      "prob_modelo": 0.6676,
+      "prob_mercado": 0.5677
+    },
+    {
+      "tramo": "2-3",
+      "apuestas": 399,
+      "roi": -13.14,
+      "aciertos": 0.3634,
+      "prob_modelo": 0.4789,
+      "prob_mercado": 0.3896
+    },
+    {
+      "tramo": "3-5",
+      "apuestas": 649,
+      "roi": -10.27,
+      "aciertos": 0.2388,
+      "prob_modelo": 0.3131,
+      "prob_mercado": 0.2526
+    },
+    {
+      "tramo": "5-10",
+      "apuestas": 275,
+      "roi": -7.27,
+      "aciertos": 0.1527,
+      "prob_modelo": 0.2011,
+      "prob_mercado": 0.1506
+    },
+    {
+      "tramo": "10+",
+      "apuestas": 85,
+      "roi": -37.65,
+      "aciertos": 0.0471,
+      "prob_modelo": 0.1133,
+      "prob_mercado": 0.0745
+    }
+  ],
+  "ejemplo": {
+    "fecha": "2026-12-20",
+    "liga": "LaLiga",
+    "local": "Vallecano",
+    "visitante": "Malaga",
+    "resultado_real": "H",
+    "goles": [
+      3,
+      2
+    ],
+    "cuotas": [
+      1.57,
+      4.1,
+      5.75
+    ],
+    "p_modelo": [
+      0.6805,
+      0.1855,
+      0.134
+    ],
+    "p_mercado": [
+      0.6039,
+      0.2312,
+      0.1649
+    ],
+    "ev": [
+      0.0683,
+      -0.2394,
+      -0.2294
+    ],
+    "kelly_completo": [
+      0.1199,
+      0.0,
+      0.0
+    ],
+    "margen": 0.0548,
+    "apuesta": "Local",
+    "stake": 0.03,
+    "razon": "El modelo estima 68.0% para 'Local' y el mercado (sin comisión) 60.4%. Con cuota 1.57, el valor esperado es +6.8% por cada $1, sobre el umbral de 5%.",
+    "shap": [
+      {
+        "variable": "Diferencia de Elo (local + ventaja de casa − visitante)",
+        "valor": 216.237,
+        "impacto": 0.4115
+      },
+      {
+        "variable": "Prob. de victoria local según Elo",
+        "valor": 0.776,
+        "impacto": 0.097
+      },
+      {
+        "variable": "Elo del local",
+        "valor": 1485.098,
+        "impacto": -0.0885
+      },
+      {
+        "variable": "Goles en contra del visitante (prom. últimos 5)",
+        "valor": 3.8,
+        "impacto": 0.0466
+      },
+      {
+        "variable": "Elo del visitante",
+        "valor": 1328.861,
+        "impacto": 0.0404
+      }
+    ],
+    "shap_base": [
+      0.3021,
+      -0.2222,
+      -0.0758
+    ],
+    "shap_clase": "Local",
+    "shap_total": 0.5045
+  },
+  "proximos": [
+    {
+      "fecha": "2026-12-26",
+      "liga": "Premier League",
+      "local": "Aston Villa",
+      "visitante": "Leeds",
+      "p": [
+        0.534,
+        0.267,
+        0.199
+      ],
+      "apuesta": "Local",
+      "ev": 0.148
+    },
+    {
+      "fecha": "2026-12-26",
+      "liga": "Premier League",
+      "local": "Everton",
+      "visitante": "Sunderland",
+      "p": [
+        0.465,
+        0.278,
+        0.257
+      ],
+      "apuesta": "Visitante",
+      "ev": 0.111
+    },
+    {
+      "fecha": "2026-12-26",
+      "liga": "Premier League",
+      "local": "Fulham",
+      "visitante": "Brighton",
+      "p": [
+        0.299,
+        0.267,
+        0.433
+      ],
+      "apuesta": "Local",
+      "ev": 0.1679
+    },
+    {
+      "fecha": "2026-12-26",
+      "liga": "Premier League",
+      "local": "Ipswich",
+      "visitante": "Brentford",
+      "p": [
+        0.189,
+        0.215,
+        0.596
+      ],
+      "apuesta": null,
+      "ev": null
+    },
+    {
+      "fecha": "2026-12-26",
+      "liga": "Premier League",
+      "local": "Tottenham",
+      "visitante": "Bournemouth",
+      "p": [
+        0.312,
+        0.25,
+        0.438
+      ],
+      "apuesta": "Visitante",
+      "ev": 0.3136
+    },
+    {
+      "fecha": "2026-12-26",
+      "liga": "Premier League",
+      "local": "Hull",
+      "visitante": "Liverpool",
+      "p": [
+        0.286,
+        0.26,
+        0.454
+      ],
+      "apuesta": "Empate",
+      "ev": 0.1688
+    },
+    {
+      "fecha": "2026-12-26",
+      "liga": "Premier League",
+      "local": "Newcastle",
+      "visitante": "Man City",
+      "p": [
+        0.277,
+        0.269,
+        0.453
+      ],
+      "apuesta": "Local",
+      "ev": 0.082
+    },
+    {
+      "fecha": "2026-12-27",
+      "liga": "Premier League",
+      "local": "Coventry",
+      "visitante": "Chelsea",
+      "p": [
+        0.312,
+        0.27,
+        0.417
+      ],
+      "apuesta": "Local",
+      "ev": 0.4055
+    },
+    {
+      "fecha": "2026-12-27",
+      "liga": "Premier League",
+      "local": "Man United",
+      "visitante": "Nott'm Forest",
+      "p": [
+        0.408,
+        0.304,
+        0.288
+      ],
+      "apuesta": "Empate",
+      "ev": 0.1536
+    },
+    {
+      "fecha": "2026-12-27",
+      "liga": "Premier League",
+      "local": "Crystal Palace",
+      "visitante": "Arsenal",
+      "p": [
+        0.143,
+        0.188,
+        0.668
+      ],
+      "apuesta": null,
+      "ev": null
+    }
+  ]
+}
